@@ -208,7 +208,7 @@ export default function Home() {
           <>
             <section className="hero">
               <p className="kicker">For roofing contractors</p>
-              <h1>Find roofs that need work before the homeowner calls anyone.</h1>
+              <h1>Find Roofs That Need Work Before the Homeowner Calls Anyone.</h1>
               <p>
                 RoofScout pulls overhead imagery for any US address, scores the roof&apos;s condition with
                 AI, and hands you a ready to send lead with a draft letter to the homeowner.
@@ -216,7 +216,7 @@ export default function Home() {
             </section>
 
             <section className="card scan-form">
-              <h2>Scan addresses</h2>
+              <h2>Scan Addresses</h2>
               <p className="hint">One address per line. Include city, state, and ZIP for best results.</p>
               <textarea
                 value={input}
@@ -257,17 +257,17 @@ export default function Home() {
                 </div>
                 <div className="step">
                   <span className="n">2</span>
-                  <b>Pull imagery</b>
+                  <b>Pull Imagery</b>
                   <span>Overhead satellite tile of the property.</span>
                 </div>
                 <div className="step">
                   <span className="n">3</span>
-                  <b>AI assessment</b>
+                  <b>AI Assessment</b>
                   <span>Claude scores the roof and drafts the outreach.</span>
                 </div>
                 <div className="step">
                   <span className="n">4</span>
-                  <b>Deliver the lead</b>
+                  <b>Deliver the Lead</b>
                   <span>Contractor gets the address, score, and pitch.</span>
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default function Home() {
 
         {tab === "leads" && (
           <section className="card">
-            <h2>Lead pipeline</h2>
+            <h2>Lead Pipeline</h2>
             <p className="hint">
               Saved scans become leads. Send a lead to a contractor in your network, or export the list.
             </p>
@@ -466,7 +466,7 @@ function ResultCard({ r, saved, onSave }) {
           </div>
 
           <div className="section">
-            <h4>What the imagery shows</h4>
+            <h4>What the Imagery Shows</h4>
             <ul className="list">
               {(a.observations || []).map((o, i) => (
                 <li key={i}>{o}</li>
@@ -474,7 +474,7 @@ function ResultCard({ r, saved, onSave }) {
             </ul>
           </div>
           <div className="section">
-            <h4>Issues worth a visit</h4>
+            <h4>Issues Worth a Visit</h4>
             {a.visible_issues && a.visible_issues.length > 0 ? (
               <ul className="list">
                 {a.visible_issues.map((o, i) => (
@@ -488,14 +488,14 @@ function ResultCard({ r, saved, onSave }) {
             )}
           </div>
           <div className="section">
-            <h4>For the contractor</h4>
+            <h4>For the Contractor</h4>
             <div className="pitch">{a.contractor_pitch}</div>
           </div>
         </div>
       </div>
 
       <div className="section">
-        <h4>Homeowner proposal (editable)</h4>
+        <h4>Homeowner Proposal (Editable)</h4>
         <textarea className="proposal" value={proposal} onChange={(e) => setProposal(e.target.value)} />
         <div className="row">
           <button className="btn" onClick={onSave} disabled={saved}>
@@ -541,7 +541,7 @@ function NeighborhoodTab({ onScanAddress }) {
   return (
     <>
       <section className="card">
-        <h2>Scan a neighborhood</h2>
+        <h2>Scan a Neighborhood</h2>
         <p className="hint">
           Enter one address. RoofScout pulls a wider view, about 650 feet across, and asks Claude to circle the
           rooftops that look like they need attention. Each circle is matched to a street address so you can run a
@@ -649,7 +649,7 @@ function ContractorsTab({ contractors, setContractors }) {
   return (
     <>
       <section className="card">
-        <h2>Contractor waitlist</h2>
+        <h2>Contractor Waitlist</h2>
         <p className="hint">
           RoofScout delivers pre qualified leads to contractors in the service areas they choose. Join the
           waitlist to get leads in your ZIP codes when we launch in your market.
@@ -694,17 +694,17 @@ function ContractorsTab({ contractors, setContractors }) {
       </section>
 
       <section className="card">
-        <h2>How RoofScout makes money</h2>
+        <h2>How RoofScout Makes Money</h2>
         <div className="two-col">
           <div>
-            <h3>Option A: pay per lead</h3>
+            <h3>Option A: Pay Per Lead</h3>
             <p className="hint" style={{ margin: 0 }}>
               Contractors buy Hot and Warm leads one at a time or by monthly subscription for a territory. Lowest
               friction to start. Quotes stay approximate because each contractor prices their own work.
             </p>
           </div>
           <div>
-            <h3>Option B: partner contractors</h3>
+            <h3>Option B: Partner Contractors</h3>
             <p className="hint" style={{ margin: 0 }}>
               Sign contractors to agreed price schedules per market, the way a paving franchise works. RoofScout can
               then send homeowners near exact quotes, and the contractor gets a job that is already priced and
@@ -713,7 +713,7 @@ function ContractorsTab({ contractors, setContractors }) {
           </div>
         </div>
         <div className="section">
-          <h3>Same engine, more trades</h3>
+          <h3>Same Engine, More Trades</h3>
           <ul className="plain-list">
             <li>Patio and deck shade structures for homes with sun exposed backyards.</li>
             <li>Commercial parking lots that need repaving and restriping, with space counts from imagery.</li>
