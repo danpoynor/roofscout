@@ -210,7 +210,7 @@ export default function Home() {
               <p className="kicker">For roofing contractors</p>
               <h1>Find Roofs That Need Work Before the Homeowner Calls Anyone.</h1>
               <p>
-                RoofScout pulls overhead imagery for any US address, scores the roof&apos;s condition with
+                RoofScout pulls satellite imagery for any US address, scores the roof&apos;s condition with
                 AI, and hands you a ready to send lead with a draft letter to the homeowner.
               </p>
             </section>
@@ -258,7 +258,7 @@ export default function Home() {
                 <div className="step">
                   <span className="n">2</span>
                   <b>Pull Imagery</b>
-                  <span>Overhead satellite tile of the property.</span>
+                  <span>Satellite tile of the property.</span>
                 </div>
                 <div className="step">
                   <span className="n">3</span>
@@ -365,7 +365,7 @@ export default function Home() {
       <footer className="footer">
         Built by Dan Poynor with Claude Code for Stanford Continuing Studies TECH 41, Building AI Products Through
         Rapid Prototyping. Imagery from Esri World Imagery. Geocoding by OpenStreetMap Nominatim and the US Census
-        Geocoder. Roof assessment by Claude. Prototype only. Assessments from overhead imagery are estimates and
+        Geocoder. Roof assessment by Claude. Prototype only. Assessments from satellite imagery are estimates and
         are not a substitute for an on site inspection.
       </footer>
     </>
@@ -401,7 +401,7 @@ function ResultCard({ r, saved, onSave }) {
       <div className="result">
         <div>
           <div className="result-image">
-            <img src={r.imageDataUrl} alt={`Overhead view of ${r.matchedAddress}`} />
+            <img src={r.imageDataUrl} alt={`Satellite view of ${r.matchedAddress}`} />
             <div className="crosshair" aria-hidden="true" />
           </div>
           <div className="caption">
@@ -578,7 +578,7 @@ function NeighborhoodTab({ onScanAddress }) {
           <div className="hood">
             <div>
               <div className="hood-image">
-                <img src={result.imageDataUrl} alt={`Overhead view of the neighborhood around ${result.matchedAddress}`} />
+                <img src={result.imageDataUrl} alt={`Satellite view of the neighborhood around ${result.matchedAddress}`} />
                 {result.flagged.map((f, i) => (
                   <div
                     key={i}

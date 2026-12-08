@@ -1,6 +1,6 @@
 # RoofScout
 
-Turn overhead imagery into roofing leads.
+Turn satellite imagery into roofing leads.
 
 RoofScout is a working prototype built for Stanford Continuing Studies TECH 41, Building AI Products Through Rapid Prototyping (Fall 2026). Enter any US street address and the app pulls a satellite image of the property, asks Claude to assess the roof the way a roofing estimator would, and turns the result into a lead card with a score, a priority, an estimated job range, and a draft letter to the homeowner. Saved leads go into a simple pipeline that can be sent to a contractor or exported as CSV. A contractor waitlist captures demand on the other side of the marketplace.
 
@@ -15,7 +15,7 @@ Roofing contractors spend heavily on door knocking, mailers, and purchased lead 
 ## How It Works
 
 1. Geocode. The address is resolved to coordinates with OpenStreetMap Nominatim, falling back to the US Census Geocoder. Both are free and need no API key.
-2. Pull imagery. An 800 by 800 overhead image covering roughly 215 feet around the point is fetched from the Esri World Imagery export service.
+2. Pull imagery. An 800 by 800 satellite image covering roughly 215 feet around the point is fetched from the Esri World Imagery export service.
 3. AI assessment. The image and address go to Claude with a system prompt that frames it as a roofing lead analyst and asks for a strict JSON result. The result includes a 0 to 100 condition score, a Hot, Warm, or Cold lead priority, observations, visible issues, material and age guesses, an estimated roof area and job range, a confidence level, a homeowner proposal letter, and a one line contractor pitch.
 4. Deliver the lead. The result renders as a lead card. Users can edit the proposal, save the lead, mark it sent to a contractor, and export the pipeline.
 
@@ -73,7 +73,7 @@ The same engine extends to other trades that can be qualified from above. Patio 
 
 ## Known Limitations
 
-- Overhead imagery cannot see under eaves, inside gutters, or beneath tarps. Scores are estimates and the proposal always offers an in person inspection.
+- Satellite imagery cannot see under eaves, inside gutters, or beneath tarps. Scores are estimates and the proposal always offers an in person inspection.
 - Esri imagery dates vary by area and can be a few years old.
 - The Census geocoder interpolates along the street centerline, so the point can land in front of the house. The prompt tells Claude the target is the nearest rooftop to center, and the UI draws a crosshair at that point.
 - Leads and waitlist entries live in the browser's localStorage. A real product would use a database and authentication.
