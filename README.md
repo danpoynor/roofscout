@@ -4,6 +4,10 @@ Turn overhead imagery into roofing leads.
 
 RoofScout is a working prototype built for Stanford Continuing Studies TECH 41, Building AI Products Through Rapid Prototyping (Fall 2026). Enter any US street address and the app pulls a satellite image of the property, asks Claude to assess the roof the way a roofing estimator would, and turns the result into a lead card with a score, a priority, an estimated job range, and a draft letter to the homeowner. Saved leads go into a simple pipeline that can be sent to a contractor or exported as CSV. A contractor waitlist captures demand on the other side of the marketplace.
 
+## Course Submission
+
+The six page write up submitted for the course, with screenshots, business model, metrics, and limitations, is in [docs/TECH41-Final-Project-RoofScout-dan-poynor.pdf](docs/TECH41-Final-Project-RoofScout-dan-poynor.pdf).
+
 ## The Problem
 
 Roofing contractors spend heavily on door knocking, mailers, and purchased lead lists that have no idea what condition a roof is in. Homeowners rarely look at their own roof until it leaks. Aerial imagery already exists for nearly every home, and vision models can now read it well enough to spot aging, patching, staining, and debris. Putting those two things together creates a pre qualified lead before anyone has to climb a ladder.
