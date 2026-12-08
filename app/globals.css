@@ -180,3 +180,29 @@ textarea, input, select { font: inherit; }
   .hero h1 { font-size: 24px; }
   .header-inner { padding: 12px 16px; }
 }
+
+/* Neighborhood scan */
+.addr-input { flex: 1; min-width: 260px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); }
+.hood { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+.hood-image { position: relative; border-radius: 10px; overflow: hidden; background: #ccd; aspect-ratio: 1 / 1; }
+.hood-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.marker {
+  position: absolute; width: 11%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%);
+  border: 3px solid var(--warn); border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(0,0,0,0.25);
+  pointer-events: none;
+}
+.marker.Hot { border-color: var(--bad); }
+.marker span {
+  position: absolute; left: -6px; top: -6px; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 11px; background: var(--warn); color: #fff; font-weight: 800; font-size: 13px;
+  display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.marker.Hot span { background: var(--bad); }
+.flag-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.flag-list li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.flag-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.flag-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--warn); color: #fff; font-weight: 800; font-size: 13px; }
+.flag-num.Hot { background: var(--bad); }
+.summary { background: #f3f6f9; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+@media (max-width: 760px) { .hood { grid-template-columns: 1fr; } }

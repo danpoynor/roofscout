@@ -64,12 +64,15 @@ export default function Home() {
     if (hydrated) save(LS_CONTRACTORS, contractors);
   }, [contractors, hydrated]);
 
-  async function runScan() {
-    const addresses = input
+  function parseInput() {
+    return input
       .split("\n")
       .map((s) => s.trim())
       .filter(Boolean);
-    if (addresses.length === 0) {
+  }
+
+  async function runScan(addresses) {
+    if (!addresses || addresses.length === 0) {
       setError("Enter at least one address.");
       return;
     }
@@ -97,6 +100,14 @@ export default function Home() {
     }
     setProgress("");
     setScanning(false);
+  }
+
+  // Called from the neighborhood view when the user picks a circled roof.
+  function scanAddress(addr) {
+    setInput(addr);
+    setTab("scan");
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    runScan([addr]);
   }
 
   function saveLead(r) {
@@ -172,6 +183,12 @@ export default function Home() {
             <button className={`tab ${tab === "scan" ? "active" : ""}`} onClick={() => setTab("scan")}>
               Scan
             </button>
+            <button
+              className={`tab ${tab === "neighborhood" ? "active" : ""}`}
+              onClick={() => setTab("neighborhood")}
+            >
+              Neighborhood
+            </button>
             <button className={`tab ${tab === "leads" ? "active" : ""}`} onClick={() => setTab("leads")}>
               Leads{leads.length > 0 && <span className="count">{leads.length}</span>}
             </button>
@@ -220,7 +237,7 @@ export default function Home() {
                 ))}
               </div>
               <div className="row">
-                <button className="btn accent" onClick={runScan} disabled={scanning}>
+                <button className="btn accent" onClick={() => runScan(parseInput())} disabled={scanning}>
                   {scanning ? "Scanning" : "Scan roofs"}
                 </button>
                 {scanning && (
@@ -267,6 +284,8 @@ export default function Home() {
             )}
           </>
         )}
+
+        {tab === "neighborhood" && <NeighborhoodTab onScanAddress={scanAddress} />}
 
         {tab === "leads" && (
           <section className="card">
@@ -487,6 +506,129 @@ function ResultCard({ r, saved, onSave }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function NeighborhoodTab({ onScanAddress }) {
+  const [address, setAddress] = useState("6100 Shoal Creek Blvd, Austin, TX 78757");
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+
+  async function run() {
+    if (address.trim().length < 6) {
+      setError("Enter a street address.");
+      return;
+    }
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/neighborhood", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ address: address.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Neighborhood scan failed");
+      setResult(data);
+    } catch (e) {
+      setError(e.message);
+    }
+    setLoading(false);
+  }
+
+  return (
+    <>
+      <section className="card">
+        <h2>Scan a neighborhood</h2>
+        <p className="hint">
+          Enter one address. RoofScout pulls a wider view, about 650 feet across, and asks Claude to circle the
+          rooftops that look like they need attention. Each circle is matched to a street address so you can run a
+          detailed scan on it.
+        </p>
+        <div className="row" style={{ marginTop: 0 }}>
+          <input
+            className="addr-input"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            placeholder="123 Main St, Austin, TX 78704"
+            disabled={loading}
+          />
+          <button className="btn accent" onClick={run} disabled={loading}>
+            {loading ? "Scanning" : "Scan neighborhood"}
+          </button>
+          {loading && (
+            <div className="progress">
+              <span className="spinner" /> Pulling imagery and reviewing every rooftop, about 20 seconds
+            </div>
+          )}
+        </div>
+        {error && <div className="error">{error}</div>}
+      </section>
+
+      {result && (
+        <section className="card">
+          <h2>{result.inputAddress}</h2>
+          <p className="hint">
+            {result.mode === "live" ? `Analyzed by ${result.model}` : "Demo analysis (no API key configured)"}
+            {" · "}
+            {result.flagged.length} of about {result.roofs_seen_estimate} roofs flagged
+          </p>
+          <div className="hood">
+            <div>
+              <div className="hood-image">
+                <img src={result.imageDataUrl} alt={`Overhead view of the neighborhood around ${result.matchedAddress}`} />
+                {result.flagged.map((f, i) => (
+                  <div
+                    key={i}
+                    className={`marker ${f.priority}`}
+                    style={{ left: `${f.x_pct}%`, top: `${f.y_pct}%` }}
+                    aria-hidden="true"
+                  >
+                    <span>{i + 1}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="caption">
+                <b>Centered on:</b> {result.matchedAddress}
+              </div>
+            </div>
+            <div>
+              <div className="summary">{result.summary}</div>
+              {result.flagged.length === 0 ? (
+                <p className="hint" style={{ marginTop: 10 }}>
+                  No roofs stood out in this view.
+                </p>
+              ) : (
+                <ol className="flag-list">
+                  {result.flagged.map((f, i) => (
+                    <li key={i}>
+                      <div className="flag-head">
+                        <span className={`flag-num ${f.priority}`}>{i + 1}</span>
+                        <span className={`badge ${f.priority}`}>{f.priority}</span>
+                        <span style={{ fontWeight: 700, color: scoreColor(f.score) }}>Score {f.score}</span>
+                      </div>
+                      <div style={{ fontSize: 14 }}>{f.roof_description}</div>
+                      <div className="caption">{f.reason}</div>
+                      <div className="caption">
+                        {f.address ? f.address.full : `${f.lat.toFixed(5)}, ${f.lng.toFixed(5)}`}
+                      </div>
+                      {f.address && f.address.exact && (
+                        <div className="row" style={{ marginTop: 6 }}>
+                          <button className="btn small" onClick={() => onScanAddress(f.address.full)}>
+                            Scan this roof
+                          </button>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
   );
 }
 
