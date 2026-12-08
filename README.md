@@ -17,10 +17,24 @@ Roofing contractors spend heavily on door knocking, mailers, and purchased lead 
 
 If no Anthropic API key is configured, the app runs in demo mode and returns a deterministic simulated assessment so the full flow can still be demonstrated. The header pill shows which mode is active.
 
+## Neighborhood Scan
+
+The Neighborhood tab pulls a wider view, about 650 feet across, and asks Claude to review every rooftop in it and circle up to six that look like they need attention, worst first. Each circle is reverse geocoded with Nominatim to a street address, and a Scan this roof button runs the detailed analysis on it. Circle positions are the model's estimate of where each roof sits in the image and can be off by a house, which is why each one is matched to an address and can be rescanned up close.
+
+## Things to Try
+
+1. Open the live app. The pill in the header should read AI: Live.
+2. On the Scan tab, click a sample address chip and press Scan roofs.
+3. Add your own address, or several addresses one per line.
+4. Edit the homeowner letter, copy it, then save it as a lead.
+5. Open Neighborhood, press Scan neighborhood, then press Scan this roof on circle 1.
+6. Open Leads, mark a lead as sent, and export the CSV.
+7. Open Contractors and join the waitlist.
+
 ## Stack
 
 - Next.js 15 (App Router) deployed on Vercel
-- One serverless route at `app/api/analyze/route.js`
+- Two serverless routes, `app/api/analyze/route.js` for one roof and `app/api/neighborhood/route.js` for a street
 - Claude vision through the official `@anthropic-ai/sdk`
 - Esri World Imagery for satellite tiles
 - OpenStreetMap Nominatim and US Census Geocoder for geocoding
