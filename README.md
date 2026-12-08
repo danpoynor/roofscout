@@ -42,6 +42,8 @@ Open http://localhost:3000.
 npx vercel --prod
 ```
 
+Live at https://roofscout-zeta.vercel.app
+
 Set `ANTHROPIC_API_KEY` in the Vercel project's environment variables to enable live analysis. `CLAUDE_MODEL` is optional and defaults to `claude-sonnet-5-5`.
 
 ## Business Model Options
