@@ -207,10 +207,11 @@ export default function Home() {
         {tab === "scan" && (
           <>
             <section className="hero">
+              <p className="kicker">For roofing contractors</p>
               <h1>Find roofs that need work before the homeowner calls anyone.</h1>
               <p>
                 RoofScout pulls overhead imagery for any US address, scores the roof&apos;s condition with
-                AI, and turns the result into a ready to send lead for a local roofing contractor.
+                AI, and hands you a ready to send lead with a draft letter to the homeowner.
               </p>
             </section>
 

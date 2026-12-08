@@ -66,6 +66,11 @@ textarea, input, select { font: inherit; }
 .main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
 
 .hero { padding: 8px 0 20px; }
+.hero .kicker {
+  display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 6px;
+  background: var(--accent); color: #fff; font-size: 12px; font-weight: 800;
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
 .hero h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
 .hero p { margin: 0; color: var(--muted); max-width: 760px; font-size: 17px; }
 
